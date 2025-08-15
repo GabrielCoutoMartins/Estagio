@@ -1,0 +1,316 @@
+<ion-header>
+  <ion-navbar>
+    <ion-title>Filtrar</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content class="filters-content">
+  <div id="map"></div> 
+  <ion-item-group class="filters-group">
+    
+    <form [formGroup]="filterForm">
+      <ion-list class="range-list">
+        <ion-item-divider>Local</ion-item-divider>
+        <ion-item>
+          <ion-label>De</ion-label>
+          <ion-input (keyup)="searchPlacesPredictions('locationFrom')" formControlName="locationFrom" type="text" placeholder="Endereço de saída"></ion-input>
+        </ion-item>
+        <ion-list [hidden]="map_model.search_places_predictions.length == 0" class="search-options-list">
+          <ion-item *ngFor="let place of map_model.search_places_predictions" tappable (click)="selectSearchResult(place, 'locationFrom')">
+            {{ place.description }}
+          </ion-item>
+        </ion-list>
+
+        <ion-item>
+          <ion-label>Até</ion-label>
+          <ion-input (keyup)="searchPlacesPredictions('locationTo')" formControlName="locationTo" type="text" placeholder="Endereço de chegada"></ion-input>
+        </ion-item>
+        <ion-list [hidden]="map_model.search_places_predictionsTo.length == 0" class="search-options-list">
+          <ion-item *ngFor="let place of map_model.search_places_predictionsTo" tappable (click)="selectSearchResult(place, 'locationTo')">
+            {{ place.description }}
+          </ion-item>
+        </ion-list>
+
+        <ion-card>
+          <div class="map-container">
+            <google-map [options]="map_model.map_options"></google-map>
+          </div>
+
+          <ion-item>
+            <ion-icon name="navigate" item-left large></ion-icon>
+            <p>{{filterForm.controls.locationFrom.value}}</p>
+          </ion-item>
+
+          <ion-item>
+            <ion-icon name="pin" item-left large ></ion-icon>
+            <p>{{filterForm.controls.locationTo.value}}</p>
+          </ion-item>
+        </ion-card>
+
+        <ion-item-divider>Data</ion-item-divider>
+        <ion-item>
+          <ion-label>De</ion-label>
+          <ion-datetime displayFormat="DD/MM/YYYY" max="2999-11-31" min="{{today}}" formControlName="dateFrom"></ion-datetime>
+        </ion-item>
+        <ion-item>
+          <ion-label>Até</ion-label>
+          <ion-datetime displayFormat="DD/MM/YYYY" max="2999-11-31" min="{{filterForm.controls.dateFrom.value}}" formControlName="dateTo"></ion-datetime>
+        </ion-item> 
+
+        <ion-item class="range-item">
+          <ion-label>
+            <h3 class="range-value">{{filterForm.controls.dual.value.lower}}</h3>
+            <h2 class="range-label">Valor em R$</h2>
+            <h3 class="range-value">{{filterForm.controls.dual.value.upper}}</h3>
+          </ion-label>
+          <ion-range dualKnobs="true" formControlName="dual" (ionChange)="rangeChange($event)" min="0" max="300" step="3" snaps="true" pin="true"></ion-range>
+        </ion-item>
+        <ion-item class="range-item single-range">
+          <ion-label>
+            <h3 class="range-value">{{filterForm.controls.single.value.lower}}</h3>
+            <h2 class="range-label">Vagas</h2>
+            <h3 class="range-value">{{filterForm.controls.single.value.upper}}</h3>
+          </ion-label>
+          <ion-range formControlName="single" dualKnobs="true" (ionChange)="rangeChange($event)" min="1" max="10" step="1" snaps="true" pin="true"></ion-range>
+        </ion-item>
+        <ion-item-divider></ion-item-divider>
+        <ion-fab bottom left class="fabBig">
+          <button ion-fab color="theme-color-1" class="actionFilter">
+            Filtrar
+          </button>
+        </ion-fab>
+      </ion-list>
+    </form>
+
+    <!-- <ion-item-divider>Multiple items</ion-item-divider>
+    <form [formGroup]="checkboxForm">
+      <ion-list class="checkbox-list">
+        <ion-item class="checkbox-item">
+          <ion-label>Sophia Martin</ion-label>
+          <ion-checkbox formControlName="person_1"></ion-checkbox>
+        </ion-item>
+        <ion-item class="checkbox-item">
+          <ion-label>Mattie Abbott</ion-label>
+          <ion-checkbox formControlName="person_2"></ion-checkbox>
+        </ion-item>
+        <ion-item class="checkbox-item">
+          <ion-label>Marguerite Alvarez</ion-label>
+          <ion-checkbox formControlName="person_3"></ion-checkbox>
+        </ion-item>
+        <ion-item class="checkbox-item">
+          <ion-label>Lewis Padilla</ion-label>
+          <ion-checkbox formControlName="person_4"></ion-checkbox>
+        </ion-item>
+        <ion-item class="checkbox-item">
+          <ion-label>Nannie Willis</ion-label>
+          <ion-checkbox formControlName="person_5"></ion-checkbox>
+        </ion-item>
+      </ion-list>
+    </form>
+
+    <ion-item-divider>Pick one</ion-item-divider>
+    <form [formGroup]="radioForm">
+      <ion-list class="radio-group" radio-group formControlName="selected_option">
+        <ion-item class="radio-item">
+          <ion-label>Apple</ion-label>
+          <ion-radio item-left value="apple"></ion-radio>
+        </ion-item>
+        <ion-item class="radio-item">
+          <ion-label>Banana</ion-label>
+          <ion-radio item-left value="banana"></ion-radio>
+        </ion-item>
+        <ion-item class="radio-item">
+          <ion-label>Orange</ion-label>
+          <ion-radio item-left value="orange" disabled="true"></ion-radio>
+        </ion-item>
+        <ion-item class="radio-item">
+          <ion-label>Kiwi</ion-label>
+          <ion-radio item-left value="kiwi"></ion-radio>
+        </ion-item>
+      </ion-list>
+    </form>
+
+    <ion-item-divider>Tags (multiple)</ion-item-divider>
+    <form [formGroup]="checkboxTagsForm">
+      <ion-list class="checkbox-tags">
+        <ion-item class="checkbox-tag">
+          <ion-label>Indonesia</ion-label>
+          <ion-checkbox formControlName="tag_1"></ion-checkbox>
+        </ion-item>
+        <ion-item class="checkbox-tag">
+          <ion-label>Pitcairn Islands</ion-label>
+          <ion-checkbox formControlName="tag_2"></ion-checkbox>
+        </ion-item>
+        <ion-item class="checkbox-tag">
+          <ion-label>Malta</ion-label>
+          <ion-checkbox formControlName="tag_3"></ion-checkbox>
+        </ion-item>
+        <ion-item class="checkbox-tag">
+          <ion-label>Sierra Leone</ion-label>
+          <ion-checkbox formControlName="tag_4"></ion-checkbox>
+        </ion-item>
+        <ion-item class="checkbox-tag">
+          <ion-label>Dominican Republic</ion-label>
+          <ion-checkbox formControlName="tag_5"></ion-checkbox>
+        </ion-item>
+        <ion-item class="checkbox-tag">
+          <ion-label>Antigua and Barbuda</ion-label>
+          <ion-checkbox formControlName="tag_6"></ion-checkbox>
+        </ion-item>
+        <ion-item class="checkbox-tag">
+          <ion-label>Macedonia</ion-label>
+          <ion-checkbox formControlName="tag_7"></ion-checkbox>
+        </ion-item>
+        <ion-item class="checkbox-tag">
+          <ion-label>Vietnam</ion-label>
+          <ion-checkbox formControlName="tag_8"></ion-checkbox>
+        </ion-item>
+      </ion-list>
+    </form>
+
+    <ion-item-divider>More Tags (multiple)</ion-item-divider>
+    <form [formGroup]="checkboxTagsForm">
+      <ion-list class="checkbox-tags rounded-tags">
+        <ion-item class="checkbox-tag">
+          <ion-label>Indonesia</ion-label>
+          <ion-checkbox formControlName="tag_1"></ion-checkbox>
+        </ion-item>
+        <ion-item class="checkbox-tag">
+          <ion-label>Pitcairn Islands</ion-label>
+          <ion-checkbox formControlName="tag_2"></ion-checkbox>
+        </ion-item>
+        <ion-item class="checkbox-tag">
+          <ion-label>Malta</ion-label>
+          <ion-checkbox formControlName="tag_3"></ion-checkbox>
+        </ion-item>
+        <ion-item class="checkbox-tag">
+          <ion-label>Sierra Leone</ion-label>
+          <ion-checkbox formControlName="tag_4"></ion-checkbox>
+        </ion-item>
+        <ion-item class="checkbox-tag">
+          <ion-label>Dominican Republic</ion-label>
+          <ion-checkbox formControlName="tag_5"></ion-checkbox>
+        </ion-item>
+        <ion-item class="checkbox-tag">
+          <ion-label>Antigua and Barbuda</ion-label>
+          <ion-checkbox formControlName="tag_6"></ion-checkbox>
+        </ion-item>
+        <ion-item class="checkbox-tag">
+          <ion-label>Macedonia</ion-label>
+          <ion-checkbox formControlName="tag_7"></ion-checkbox>
+        </ion-item>
+        <ion-item class="checkbox-tag">
+          <ion-label>Vietnam</ion-label>
+          <ion-checkbox formControlName="tag_8"></ion-checkbox>
+        </ion-item>
+      </ion-list>
+    </form>
+
+    <ion-item-divider>Budget (Radio Tags)</ion-item-divider>
+    <form [formGroup]="radioTagsForm">
+      <ion-list class="radio-tags" radio-group formControlName="selected_option">
+        <ion-item class="radio-tag">
+          <ion-label>Any</ion-label>
+          <ion-radio value="any"></ion-radio>
+        </ion-item>
+        <ion-item class="radio-tag">
+          <ion-label>
+            <span>&#36;</span>
+          </ion-label>
+          <ion-radio value="1"></ion-radio>
+        </ion-item>
+        <ion-item class="radio-tag">
+          <ion-label>
+            <span>&#36;&#36;</span>
+          </ion-label>
+          <ion-radio value="2" disabled="true"></ion-radio>
+        </ion-item>
+        <ion-item class="radio-tag">
+          <ion-label>
+            <span>&#36;&#36;&#36;</span>
+          </ion-label>
+          <ion-radio value="3"></ion-radio>
+        </ion-item>
+      </ion-list>
+    </form>
+
+    <ion-item-divider>Switchers</ion-item-divider>
+    <form [formGroup]="switchersForm">
+      <ion-list class="switchers-list">
+        <ion-item class="switcher-item">
+          <ion-label>Notifications</ion-label>
+          <ion-toggle formControlName="notifications"></ion-toggle>
+        </ion-item>
+        <ion-item class="switcher-item">
+          <ion-label>Email notifications</ion-label>
+          <ion-toggle formControlName="email_notifications"></ion-toggle>
+        </ion-item>
+      </ion-list>
+    </form>
+
+    <ion-item-divider>Add & Subtract</ion-item-divider>
+    <form [formGroup]="counterForm">
+      <ion-list class="counter-list">
+        <ion-item class="counter-item">
+          <span class="counter-label">Amount</span>
+          <counter-input formControlName="counter"></counter-input>
+        </ion-item>
+        <ion-item class="counter-item">
+          <span class="counter-label">Bedrooms</span>
+          <span class="counter-value">{{counterForm.controls.counter2.value}}</span>
+          <counter-input formControlName="counter2" basic></counter-input>
+        </ion-item>
+      </ion-list>
+    </form>
+
+    <ion-item-divider>Rating</ion-item-divider>
+    <form [formGroup]="ratingForm">
+      <ion-list class="ratings-list">
+        <ion-item class="rating-item">
+          <span class="rating-label">Minimum</span>
+          <rating formControlName="rate" max="5"></rating>
+        </ion-item>
+        <ion-item class="rating-item">
+          <span class="rating-label">Read Only</span>
+          <rating formControlName="rate2" max="3" read-only="true"></rating>
+        </ion-item>
+      </ion-list>
+    </form>
+
+    <ion-item-divider>Color</ion-item-divider>
+    <form [formGroup]="radioColorForm">
+      <ion-list class="radio-tags color-tags" radio-group formControlName="selected_color">
+        <ion-item class="radio-tag" color-radio="#fc6161">
+          <ion-label>Red</ion-label>
+          <ion-radio value="#fc6161"></ion-radio>
+        </ion-item>
+        <ion-item class="radio-tag" color-radio="#fc9961">
+          <ion-radio value="#fc9961"></ion-radio>
+        </ion-item>
+        <ion-item class="radio-tag" color-radio="#fcea61">
+          <ion-label>Yellow</ion-label>
+          <ion-radio value="#fcea61" disabled="true"></ion-radio>
+        </ion-item>
+        <ion-item class="radio-tag" color-radio="#affc61">
+          <ion-label>Green</ion-label>
+          <ion-radio value="#affc61"></ion-radio>
+        </ion-item>
+        <ion-item class="radio-tag" color-radio="#61fcc5">
+          <ion-radio value="#61fcc5"></ion-radio>
+        </ion-item>
+        <ion-item class="radio-tag" color-radio="#fc61ad">
+          <ion-radio value="#fc61ad"></ion-radio>
+        </ion-item>
+        <ion-item class="radio-tag" color-radio="#b561fc">
+          <ion-radio value="#b561fc"></ion-radio>
+        </ion-item>
+        <ion-item class="radio-tag" color-radio="#6182fc">
+          <ion-radio value="#6182fc"></ion-radio>
+        </ion-item>
+        <ion-item class="radio-tag" color-radio="#61d1fc">
+          <ion-radio value="#61d1fc"></ion-radio>
+        </ion-item>
+      </ion-list>
+    </form> -->
+  </ion-item-group>
+</ion-content>

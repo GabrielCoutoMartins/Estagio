@@ -1,0 +1,31 @@
+{
+    "banner_image": "./assets/images/listing/600x300banner1.png",
+    "banner_title": "Carona",
+    "populars": [
+        {
+            "title": "Air Sports",
+            "image": "./assets/images/profile/200x200suarez.png"
+        },
+        {
+            "title": "Water Sports",
+            "image": "./assets/images/profile/200x200nadal.png"
+        },
+        {
+            "title": "Beach Sports",
+            "image": "./assets/images/profile/200x200manny.png"
+        },
+        {
+            "title": "Extreme Sports",
+            "image": "./assets/images/profile/200x200serena.png"
+        },
+        {
+            "title": "Athletic Sports",
+            "image": "./assets/images/profile/200x200jordan.png"
+        },
+        {
+            "title": "Combat Sports",
+            "image": "./assets/images/profile/200x200ProfilePic.png"
+        }
+    ]
+}
+

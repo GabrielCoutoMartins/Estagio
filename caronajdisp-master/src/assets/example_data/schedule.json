@@ -1,0 +1,206 @@
+{
+    "today":[
+      {
+        "subject": "Italo Faria",
+        "location_departure": "Rua antonio lucato, 400 Eloy chaves",
+        "location_arrival": "Av. Chucri Zaidan, 400 Morumbi",
+        "spots": 2,
+        "image": "./assets/images/notifications/100x100Notification1.jpeg",
+        "price": 10,
+        "date_departure": {
+          "day": "30",
+          "month": "11",
+          "month_name": "NOV",
+          "time": "11:00 am"
+        },
+        "date_arrival": {
+          "day": "30",
+          "month": "11",
+          "month_name": "NOV",
+          "time": "11:00 am"
+        }
+      },
+      {
+        "subject": "Maria Amorim",
+        "location_departure": "123 Fake Street",
+        "location_arrival": "Av. Chucri Zaidan, 400 Morumbi",
+        "spots": 2,
+        "image": "./assets/images/notifications/100x100Notification2.png",
+        "price": 10,
+        "date_departure": {
+          "day": "30",
+          "month": "11",
+          "month_name": "NOV",
+          "time": "1:00 pm"
+        },
+        "date_arrival": {
+          "day": "30",
+          "month": "11",
+          "month_name": "NOV",
+          "time": "11:00 am"
+        }
+      },
+      {
+        "subject": "Joana Silva",
+        "location_departure": "Skype",
+        "location_arrival": "Av. Chucri Zaidan, 400 Morumbi",
+        "spots": 2,
+        "image": "./assets/images/notifications/100x100Notification3.jpg",
+        "price": 10,
+        "date_departure": {
+          "day": "30",
+          "month": "11",
+          "month_name": "NOV",
+          "time": "2:30 pm"
+        },
+        "date_arrival": {
+          "day": "30",
+          "month": "11",
+          "month_name": "NOV",
+          "time": "11:00 am"
+        }
+      },
+      {
+        "subject": "Marcos Alberto do Nascimento",
+        "location_departure": "Ritz",
+        "location_arrival": "Av. Chucri Zaidan, 400 Morumbi",
+        "spots": 2,
+        "image": "./assets/images/notifications/100x100Notification4.jpeg",
+        "price": 10,
+        "date_departure": {
+          "day": "30",
+          "month": "11",
+          "month_name": "NOV",
+          "time": "5:00 pm"
+        },
+        "date_arrival": {
+          "day": "30",
+          "month": "11",
+          "month_name": "NOV",
+          "time": "11:00 am"
+        }
+      },
+      {
+        "subject": "Marcela Almeida",
+        "location_departure": "34 Soho Street",
+        "location_arrival": "Av. Chucri Zaidan, 400 Morumbi",
+        "spots": 2,
+        "image": "./assets/images/notifications/100x100Notification5.jpg",
+        "price": 10,
+        "date_departure": {
+          "day": "30",
+          "month": "11",
+          "month_name": "NOV",
+          "time": "8:00 pm"
+        },
+        "date_arrival": {
+          "day": "30",
+          "month": "11",
+          "month_name": "NOV",
+          "time": "11:00 am"
+        }
+      }
+    ],
+    "upcoming":[
+      {
+        "subject": "Marcelo",
+        "location_departure": "15 Orchard Avenue",
+        "location_arrival": "Av. Chucri Zaidan, 400 Morumbi",
+        "spots": 2,
+        "image": "./assets/images/notifications/100x100Notification6.jpg",
+        "price": 10,
+        "date_departure": {
+          "day": "01",
+          "month": "12",
+          "month_name": "DEC",
+          "time": "7:00 pm"
+        },
+        "date_arrival": {
+          "day": "30",
+          "month": "11",
+          "month_name": "NOV",
+          "time": "11:00 am"
+        }
+      },
+      {
+        "subject": "Lucas",
+        "location_departure": "23 Downing Street",
+        "location_arrival": "Av. Chucri Zaidan, 400 Morumbi",
+        "spots": 2,
+        "image": "./assets/images/notifications/100x100Notification7.jpg",
+        "price": 10,
+        "date_departure": {
+          "day": "02",
+          "month": "12",
+          "month_name": "DEC",
+          "time": "12:30 pm"
+        },
+        "date_arrival": {
+          "day": "30",
+          "month": "11",
+          "month_name": "NOV",
+          "time": "11:00 am"
+        }
+      },
+      {
+        "subject": "Ítalo",
+        "location_departure": "O2 Arena, Greenwich",
+        "location_arrival": "Av. Chucri Zaidan, 400 Morumbi",
+        "spots": 2,
+        "image": "./assets/images/notifications/100x100Notification1.jpeg",
+        "price": 10,
+        "date_departure": {
+          "day": "04",
+          "month": "12",
+          "month_name": "DEC",
+          "time": "6:00 pm"
+        },
+        "date_arrival": {
+          "day": "30",
+          "month": "11",
+          "month_name": "NOV",
+          "time": "11:00 am"
+        }
+      },
+      {
+        "subject": "Rodrigo",
+        "location_departure": "Westfield Shopping Mall",
+        "location_arrival": "Av. Chucri Zaidan, 400 Morumbi",
+        "spots": 2,
+        "image": "./assets/images/notifications/100x100Notification2.png",
+        "price": 10,
+        "date_departure": {
+          "day": "15",
+          "month": "12",
+          "month_name": "DEC",
+          "time": "3:00 pm"
+        },
+        "date_arrival": {
+          "day": "30",
+          "month": "11",
+          "month_name": "NOV",
+          "time": "11:00 am"
+        }
+      },
+      {
+        "subject": "Eduardo",
+        "location_departure": "Berkhamsted, Hertfordshire",
+        "location_arrival": "Av. Chucri Zaidan, 400 Morumbi",
+        "spots": 2,
+        "image": "./assets/images/notifications/100x100Notification3.jpg",
+        "price": 10,
+        "date_departure": {
+          "day": "24",
+          "month": "12",
+          "month_name": "DEC",
+          "time": "1:00 pm"
+        },
+        "date_arrival": {
+          "day": "30",
+          "month": "11",
+          "month_name": "NOV",
+          "time": "11:00 am"
+        }
+      }
+  ]
+}
