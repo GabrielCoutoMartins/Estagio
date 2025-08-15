@@ -1,0 +1,7 @@
+{
+  "name": "SurfShop",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
